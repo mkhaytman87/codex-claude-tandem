@@ -1,10 +1,12 @@
 # Routing table — who leads what
 
-Sources (both Theo, t3.gg; one heavy user's TypeScript/web experience plus hobby 3D; treat as a prior):
+Original sources (Theo, t3.gg; one heavy user's TypeScript/web experience plus hobby 3D; treat as a prior):
 - 2026-09-11: "Fable Vs Astra Debate Is Over" → `docs/source-notes.md`
 - 2026-09-29: "OpenAI fights back" (GPT-6.1 Sol vs Opus 5.5) → `docs/source-notes-2026-09-29-gpt61-sol.md`
 
 Where the two historical sources disagree, the newer row wins and the Caveat says what changed. The [2026-11-01 real-work notes](docs/real-work-notes-2026-11-01.md) add four narrow, provisional assignments based on one case each. Apply those specific rows before broader historical fallbacks. Explicit user preferences take precedence. Untested assignments below are unchanged and were not validated by these comparisons.
+
+The [broader baseline](docs/model-assessments-2026-11-01.md) records other practitioners' actual assessments, published benchmark results, and conflicting evidence. Apply the [provisional evidence framework](docs/evidence-framework.md) to future revisions. A newer opinion does not automatically beat a better-matched comparison. The expanded baseline does not change any LEAD below or turn an untested preference into a validated result.
 
 ## Which model on each side
 

@@ -9,6 +9,8 @@ description: Use when a job could be worked by both Codex (GPT-6.1 Sol / GPT-6 A
 
 Choose the lead by the specific task and relevant evidence. The [four real-work comparisons](docs/real-work-notes-2026-11-01.md) provisionally favor Codex for SEO evidence interpretation and explanatory editing. Either model can own a bounded code fix or implement fixed copy in an existing template, with independent review. Broader assignments remain historical preferences where these cases did not test them. Client-facing work or a need to preserve behavior does not, by itself, require Claude. Explicit user preferences take precedence. See [routing.md](routing.md) for the specific rows and model choices.
 
+The [broader evidence baseline](docs/model-assessments-2026-11-01.md) adds practitioner assessments, benchmark findings and counterexamples. When revising an assignment, use the [evidence framework](docs/evidence-framework.md): match task, version and setup; retain disagreements; do not treat provisional weights as measured scores. This does not require new research or tests for each task.
+
 ## Procedure
 
 1. **Decompose.** List the job's parts in `TANDEM.md` at the project root (create it if absent; append if it exists). One line per part, verb-first, small enough that one model can own it end to end. `TANDEM.md` always carries three sections: `## Parts` (the split table: part, LEAD, SECOND, routing row used), one `### <part>` packet per part, and `## Swap log` (empty until a lead changes).

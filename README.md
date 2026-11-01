@@ -4,7 +4,9 @@ A skill for running **Codex** (GPT-6.1 Sol / GPT-6 Astra) and **Claude Code** (O
 
 **The rule:** choose by the task. Four real-work comparisons provisionally favor Codex for SEO analysis and explanatory editing. Either model can handle a small fix with a known reproduction or put fixed copy into an existing page template, with independent review. Client-facing work does not automatically go to Claude. The other assignments remain historical preferences, not conclusions from these tests.
 
-The full split is in [routing.md](routing.md). [My notes on the changes](docs/real-work-notes-2026-11-01.md) cover the results and limits. The original evidence is in [the September 11 notes](docs/source-notes.md) and [the September 29 notes](docs/source-notes-2026-09-29-gpt61-sol.md).
+The full split is in [routing.md](routing.md). [My notes on the changes](docs/real-work-notes-2026-11-01.md) cover the results and limits.
+
+The [broader baseline](docs/model-assessments-2026-11-01.md) adds actual assessments from five other practitioners and published benchmark findings. The [evidence framework](docs/evidence-framework.md) proposes 50% our work, 35% matched benchmarks and 15% documented practitioner observations; those weights are provisional, and no combined score has been calculated. The original evidence is in [the September 11 notes](docs/source-notes.md) and [the September 29 notes](docs/source-notes-2026-09-29-gpt61-sol.md).
 
 **How it works:** whichever model starts writes the split to a `TANDEM.md` at the project root (parts, one packet per part, swap log), hands off the parts it doesn't lead with a fixed prompt that lets the other model AGREE or CONTEST before acting, and swaps leads only on named triggers (Codex loops 3x, Claude's fix doesn't hold, a lead drops UI it was told to keep).
 
@@ -30,7 +32,7 @@ Baseline finding worth knowing: a frontier model already picks the right lead in
 
 ## Caveats
 
-- Most routing rows still come from one heavy user's September 2026 experience (Theo, t3.gg, two videos), summarized. The four November exceptions are provisional local findings. The 9/29 video reversed the 9/11 "rewrites and ports go to Codex" row. Several "Astra" traits are Codex-harness traits. Overwrite rows when your own sessions contradict them, and note which session did.
+- Most routing assignments still originate in Theo's September 2026 experience. The broader baseline now records other assessments and counterexamples; it does not validate or reverse those untested assignments. The four November exceptions are provisional local findings. The 9/29 video reversed the 9/11 "rewrites and ports go to Codex" row. Several "Astra" traits are Codex-harness traits. Overwrite rows when your own sessions contradict them, and note which session did.
 - Codex has been observed to stop applying a loaded skill on later turns. Re-invoke it on any turn where the lead might change.
 - Not yet tested: real Astra (Codex runs used Sol), multi-turn retention, a genuine two-model dispute through the tie-break table. The 2026-09-11 pressure tests ran against the v0.1 routing table and GPT-5.6 Sol; the 9/30 routing update has not been re-run through them.
 

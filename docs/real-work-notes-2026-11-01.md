@@ -12,3 +12,9 @@ I removed the blanket rule that anything client-facing goes to Claude. Specific 
 These are provisional choices, not a model leaderboard. There was one example per task, one attempt per model, and one scheduled writing correction. The coordinating reviewer knew which model produced each output. Codex’s browser launch was blocked, so its saved page was rendered separately during review. Its writing follow-up returned the revision as text after the resumed session became read-only. Neither got another attempt.
 
 No new infrastructure or extra benchmark rounds were added for these comparisons. Client material, raw outputs and execution logs stay private. Existing user preferences still take precedence.
+
+## Broader evidence
+
+I added actual assessments from Simon Willison, Ethan Mollick, Nathan Lambert, Peter Steinberger and Zvi, alongside Theo and published benchmark results. They disagree in useful ways, and several comparisons involve older models. I’m keeping those limits attached to the claims.
+
+The [baseline](model-assessments-2026-11-01.md) shows what each source actually supports. The [proposed weights](evidence-framework.md) are 50% our work, 35% relevant benchmarks and 15% documented practitioner observations. They are a starting policy, not a calculated ranking. I left the task assignments unchanged and added no infrastructure or test runs.
