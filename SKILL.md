@@ -7,12 +7,12 @@ description: Use when a job could be worked by both Codex (GPT-6.1 Sol / GPT-6 A
 
 **Core principle:** the job is split into parts, every part has exactly one LEAD, and the lead is chosen by fit, not by which harness the user happened to open. The other model is SECOND: it reviews, refutes, or cleans up, and never edits the same files at the same time.
 
-Fit rule of thumb (Theo, t3.gg, Sep 2026; see `routing.md` beside this file for the full table and which model to pick on each side): **Claude builds and lands; Codex digs.** Codex (GPT-6.1 Sol) investigates, audits, reviews, and cleans up. Claude (Opus 5.5) implements, owns shipped behaviour and final UI, and runs long unattended work. When no row fits, use the discard-vs-cost test: work where a bad run is cheap to discard goes to Codex; work where a bad run costs something (touches main, UI, client-facing output, or must follow an instruction exactly) goes to Claude.
+Choose the lead by the specific task and relevant evidence. The [four real-work comparisons](docs/real-work-notes-2026-11-01.md) provisionally favor Codex for SEO evidence interpretation and explanatory editing. Either model can own a bounded code fix or implement fixed copy in an existing template, with independent review. Broader assignments remain historical preferences where these cases did not test them. Client-facing work or a need to preserve behavior does not, by itself, require Claude. Explicit user preferences take precedence. See [routing.md](routing.md) for the specific rows and model choices.
 
 ## Procedure
 
 1. **Decompose.** List the job's parts in `TANDEM.md` at the project root (create it if absent; append if it exists). One line per part, verb-first, small enough that one model can own it end to end. `TANDEM.md` always carries three sections: `## Parts` (the split table: part, LEAD, SECOND, routing row used), one `### <part>` packet per part, and `## Swap log` (empty until a lead changes).
-2. **Assign LEAD per part** using `routing.md`. Record the row you used. If no row fits, apply the discard-vs-cost test above.
+2. **Assign LEAD per part** using `routing.md`. Record the row you used. Apply the specific tested rows before broader historical fallbacks. If no row fits, use relevant task evidence and context; use the tie-break table if the models disagree.
 3. **Both models confirm.** The starting model writes the proposed split; the other model reads `TANDEM.md` and either agrees or contests specific parts with a row citation. Disagreement is settled by the tie-break table below, never by whoever spoke last. The user is only asked when the tie-break table returns "user".
 4. **Hand off.** For each part the current model does not lead, write the packet (shape below) into `TANDEM.md`, then start the lead's harness with a handoff prompt. The handoff prompt is not optional and is not the packet pasted alone; it has this shape:
 
@@ -42,16 +42,20 @@ Session constraints: anything the user said this session that narrows the above.
 
 | Situation | Lead |
 |---|---|
+| Interpret supplied SEO analytics and prepare a diagnostic report | Codex, provisionally; Claude checks arithmetic and claims |
+| Repair explanatory prose against supplied sources and editorial feedback | Codex, provisionally; Claude checks facts and clarity |
+| Small bug fix with a known reproduction, narrow files and a concrete acceptance check | Either; prefer the model with the relevant context, with the other reviewing |
+| Implement fixed copy and facts in an existing page template | Either with working browser tools; the other reviews desktop/mobile output and source fidelity |
 | Part is investigation, audit, review, or cleanup that changes nothing on its own (read-only; its fix is a separate part) | Codex |
 | Part is diagnosing a bug Claude already tried to fix by reading the code | Codex, xhigh (the fix is a separate part; Claude lands it) |
-| Part ships to users, edits existing UI, or must preserve current behaviour | Claude |
+| Other implementation that ships to users, edits existing UI, or must preserve current behaviour, outside the specific rows above | Claude, historical fallback |
 | Part is long unattended building (a port, a rewrite, a multi-day loop) | Claude |
 | Part is exploratory, a first draft, a swarm, or can be thrown away | Codex |
 | Part needs the machine driven (GUI apps, browsers without an API) | Codex |
-| Part is copy or content the user will publish | Claude drafts, Codex critiques, the user edits |
+| Other copy or content the user will publish, outside the explanatory-editing row above | Claude drafts, Codex critiques; historical preference, subject to explicit user choices |
 | Still tied | The user, framed as one question with the two options |
 
-Rows are checked top to bottom; the first match wins.
+Rows are checked top to bottom; the first match wins. The four specific rows are provisional, based on one case each; they do not validate the remaining assignments. Editorial readiness and permission to publish are separate.
 
 ## Re-assignment triggers
 
@@ -68,7 +72,7 @@ Rows are checked top to bottom; the first match wins.
 
 | Mistake | Fix |
 |---|---|
-| Sending an unexplored bug straight to Codex xhigh as LEAD | Claude reads the code and takes one verified attempt first; the deep-hunt row needs a failed Claude attempt. A read-only Codex investigate pass up front is fine; handing Codex the fix is not. Pre-register the swap in the packet. |
+| Sending an unexplored bug straight to Codex xhigh as LEAD | Claude reads the code and takes one verified attempt first; the deep-hunt row needs a failed Claude attempt. A read-only Codex investigate pass up front is fine. This restriction concerns unexplored deep bugs; either model may implement a bounded fix with a known reproduction under the specific row above. Pre-register the swap in the packet. |
 | Giving Codex a long unattended build because it is cheaper | Cheap tokens do not buy progress; Codex stalls on its own process rules without asking for help. Claude leads; Codex audits at checkpoints. |
 | Inventing a new coordination file per session (a status note, a `.tandem/` handoff, a morning memo) | Everything goes in `TANDEM.md`. User-facing notes can exist too, but the other model reads only `TANDEM.md`. |
 | Writing `TANDEM.md` and stopping | Step 4's handoff prompt is the act that moves work; the file alone moves nothing. |

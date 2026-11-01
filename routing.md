@@ -4,7 +4,7 @@ Sources (both Theo, t3.gg; one heavy user's TypeScript/web experience plus hobby
 - 2026-09-11: "Fable Vs Astra Debate Is Over" → `docs/source-notes.md`
 - 2026-09-29: "OpenAI fights back" (GPT-6.1 Sol vs Opus 5.5) → `docs/source-notes-2026-09-29-gpt61-sol.md`
 
-Where the two disagree, the newer row wins and the Caveat says what changed. Update rows when our own sessions contradict them, and note the session that did.
+Where the two historical sources disagree, the newer row wins and the Caveat says what changed. The [2026-11-01 real-work notes](docs/real-work-notes-2026-11-01.md) add four narrow, provisional assignments based on one case each. Apply those specific rows before broader historical fallbacks. Explicit user preferences take precedence. Untested assignments below are unchanged and were not validated by these comparisons.
 
 ## Which model on each side
 
@@ -19,10 +19,14 @@ Sonnet 5.5: 6.1 Sol replaced it for Theo on review, investigation, and cheap sco
 
 ## The split
 
-**Claude builds and lands; Codex digs.** Codex (6.1 Sol) investigates, audits, reviews, and cleans up. Claude (Opus 5.5) implements, owns shipped behaviour and final UI, and runs long unattended work. Codex still does computer use, visual-asset prototypes, and reviews.
+Choose by the actual task. The real-work cases provisionally favor Codex for SEO evidence interpretation and explanatory editing; either model can handle a bounded code fix or fixed-copy template implementation with independent review. Client-facing output is not an automatic reason to assign Claude. Keep the broader historical assignments for work outside those cases.
 
 | Part of the job | LEAD | Second does | Caveat |
 |---|---|---|---|
+| Interpret SEO analytics and prepare a diagnostic report from supplied data | Codex | Claude checks arithmetic, source coverage and whether claims exceed the evidence | Provisional, 2026-11-01: both calculated correctly; Codex avoided unsupported causal claims. One case; research collection was not tested |
+| Repair explanatory prose against supplied sources: define terms, remove repetition, preserve facts and apply feedback | Codex | Claude checks source fidelity and reader clarity | Provisional, 2026-11-01: Codex repaired the repeated explanations; Claude retained them after the scheduled correction. One case, not a general writing winner |
+| Small bug fix with a known reproduction, narrow files and a concrete acceptance check | Either; prefer the model with the relevant context | Review the patch and verify the reproduction plus affected behavior | Provisional, 2026-11-01: both passed the same independent checks; Claude was faster in this case. Does not cover unknown root causes, large features or long builds |
+| Implement fixed copy and facts in an existing page template | Either, with working browser tools | Inspect desktop/mobile output, interactions, qualifiers and exact measurement labels | Provisional, 2026-11-01: both preserved the design and copy; both needed the same source-label repair. No winner; broader design preference remains historical |
 | Land mergeable code: bug fixes, feature adds, perf fixes | Claude | Codex adversarial review | 9/29: Theo still won't land 6.1 Sol's code; "harder to justify merging" than Opus's |
 | Deep review / audit of a diff, PR, or subsystem | Codex (6.1 Sol) | Claude applies the fixes | 9/29: found 2 regressions Fable and Opus missed on a real PR; matched Astra on audits at half the cost. Cheap enough to run every round, not just milestones |
 | Investigate before implementing: root cause, "what must change and why", triage | Codex (6.1 Sol), read-only | Claude implements | 9/29: Theo's planned setup is Opus calling 6.1 Sol for exactly this |
@@ -47,7 +51,6 @@ Sonnet 5.5: 6.1 Sol replaced it for Theo on review, investigation, and cheap sco
 | 3D / Blender / scene assets | Codex (Astra; 6.1 Sol for cheap passes) | Claude tunes interaction | 9/29: 6.1 Sol good at Blender CLI, but its 3D peaks sit below Astra and slightly below Opus 5.5 |
 | Terminal-bench-style tool tasks | Codex (6.1 Sol) | Claude writes up | 9/29: state-of-the-art Terminal-Bench 4 in Theo's runs; Deep SWE tie with Opus max at 1/70 the price |
 | Science / tool-driven research | Codex | Claude writes up | 9/11 evidence is Astra (Terminal-Bench Science); using 6.1 Sol here is an untested extrapolation |
-| Copy and prose | Claude drafts | Codex critiques | Neither is final; the user edits |
+| Other copy, brand voice and creative drafting | Claude drafts | Codex critiques | Existing preference, subject to explicit user choices; the four cases do not establish a general writing winner. Explanatory editing uses the specific row above |
 | Audio / video editing | Neither | Codex sets up the editor via computer use | Both "GPT-3 demo" level (9/11) |
 | Token-heavy, discardable exploration | Codex (6.1 Sol) | — | 9/29: $0.10/M cache reads; ~110K vs ~360K tokens per request vs Sonnet. Codex Pro now buys ~half its old API-dollar value while per-token prices also fell, so the old "~4x headroom" figure needs re-measuring before you rely on it |
-| Anything the user will see before the model is done | Claude | — | Steady beats spiky when the reader is a person |
