@@ -1,10 +1,10 @@
 # codex-claude-tandem
 
-A skill for running **Codex** (GPT-6.1 Sol / GPT-6 Astra) and **Claude Code** (Opus 5.5 / Fable 5.1) on the same job, with one model leading each part by fit rather than by which harness you happened to open.
+A skill for running **Codex** (GPT-6.1 Sol / GPT-6 Astra) and **Claude Code** (Fable 5.2 / Opus 5.5) on the same job, with one model leading each part by fit rather than by which harness you happened to open.
 
-**The rule:** choose by the task. Four real-work comparisons provisionally favor Codex for SEO analysis and explanatory editing. Either model can handle a small fix with a known reproduction or put fixed copy into an existing page template, with independent review. Client-facing work does not automatically go to Claude. The other assignments remain historical preferences, not conclusions from these tests.
+**The rule:** choose by the task. Four real-work comparisons, re-run on Fable 5.2, provisionally favor Codex for SEO analysis. Explanatory editing goes to Codex or to Claude on Fable 5.2. Either model can handle a small fix with a known reproduction or put fixed copy into an existing page template, with independent review. Client-facing work does not automatically go to Claude. The other assignments remain historical preferences, not conclusions from these tests.
 
-The full split is in [routing.md](routing.md). [My notes on the changes](docs/real-work-notes-2026-11-01.md) cover the results and limits.
+The full split is in [routing.md](routing.md). [My notes on the changes](docs/real-work-notes-2026-11-01.md) cover the results and limits, and [my November 16 re-run on Fable 5.2](docs/real-work-notes-2026-11-16.md) updates them.
 
 The [broader baseline](docs/model-assessments-2026-11-01.md) adds actual assessments from five other practitioners and published benchmark findings. The [evidence framework](docs/evidence-framework.md) proposes 50% our work, 35% matched benchmarks and 15% documented practitioner observations; those weights are provisional, and no combined score has been calculated. The original evidence is in [the September 11 notes](docs/source-notes.md) and [the September 29 notes](docs/source-notes-2026-09-29-gpt61-sol.md).
 
@@ -25,6 +25,8 @@ Then say "tandem" at the start of a job in either harness.
 ## Testing
 
 The [2026-11-01 comparison](docs/real-work-notes-2026-11-01.md) covered four actual tasks, one attempt per model, with one scheduled writing correction. It supports narrow, provisional choices; it does not validate all routing rows.
+
+The [2026-11-16 re-run](docs/real-work-notes-2026-11-16.md) repeated the same four tasks on Fable 5.2 against GPT-6.1 Sol. Two blind readers judged the analysis and writing outputs alongside the November 1 ones.
 
 Built with the RED/GREEN/REFACTOR method from [superpowers:writing-skills](https://github.com/obra/superpowers). Three pressure scenarios, baseline vs. with-skill, on Claude Opus subagents and on the real Codex CLI. Results and what is still untested: [tests/RESULTS.md](tests/RESULTS.md).
 

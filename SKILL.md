@@ -1,13 +1,13 @@
 ---
 name: codex-claude-tandem
-description: Use when a job could be worked by both Codex (GPT-6.1 Sol / GPT-6 Astra) and Claude Code (Opus 5.5 / Fable 5.1), when the user says "tandem", "who should lead", "hand this to codex/claude", or when the current model is about to do work the other model is known to do better (audits, deep review, root-cause investigation, computer use, cheap scoped tasks vs. landing mergeable code, UI, long unattended builds, instruction-faithful edits). Applies whichever harness the session started in.
+description: Use when a job could be worked by both Codex (GPT-6.1 Sol / GPT-6 Astra) and Claude Code (Fable 5.2 / Opus 5.5), when the user says "tandem", "who should lead", "hand this to codex/claude", or when the current model is about to do work the other model is known to do better (audits, deep review, root-cause investigation, computer use, cheap scoped tasks vs. landing mergeable code, UI, long unattended builds, instruction-faithful edits). Applies whichever harness the session started in.
 ---
 
 # Codex + Claude tandem
 
 **Core principle:** the job is split into parts, every part has exactly one LEAD, and the lead is chosen by fit, not by which harness the user happened to open. The other model is SECOND: it reviews, refutes, or cleans up, and never edits the same files at the same time.
 
-Choose the lead by the specific task and relevant evidence. The [four real-work comparisons](docs/real-work-notes-2026-11-01.md) provisionally favor Codex for SEO evidence interpretation and explanatory editing. Either model can own a bounded code fix or implement fixed copy in an existing template, with independent review. Broader assignments remain historical preferences where these cases did not test them. Client-facing work or a need to preserve behavior does not, by itself, require Claude. Explicit user preferences take precedence. See [routing.md](routing.md) for the specific rows and model choices.
+Choose the lead by the specific task and relevant evidence. The [four real-work comparisons](docs/real-work-notes-2026-11-01.md), [re-run on Fable 5.2](docs/real-work-notes-2026-11-16.md), provisionally favor Codex for SEO evidence interpretation. Explanatory editing can go to Codex or to Claude on Fable 5.2; Codex leads it when the Claude side is Opus 5.5. Either model can own a bounded code fix or implement fixed copy in an existing template, with independent review. Broader assignments remain historical preferences where these cases did not test them. Client-facing work or a need to preserve behavior does not, by itself, require Claude. Explicit user preferences take precedence. See [routing.md](routing.md) for the specific rows and model choices.
 
 The [broader evidence baseline](docs/model-assessments-2026-11-01.md) adds practitioner assessments, benchmark findings and counterexamples. When revising an assignment, use the [evidence framework](docs/evidence-framework.md): match task, version and setup; retain disagreements; do not treat provisional weights as measured scores. This does not require new research or tests for each task.
 
@@ -45,9 +45,9 @@ Session constraints: anything the user said this session that narrows the above.
 | Situation | Lead |
 |---|---|
 | Interpret supplied SEO analytics and prepare a diagnostic report | Codex, provisionally; Claude checks arithmetic and claims |
-| Repair explanatory prose against supplied sources and editorial feedback | Codex, provisionally; Claude checks facts and clarity |
+| Repair explanatory prose against supplied sources and editorial feedback | Codex, or Claude on Fable 5.2; the other checks facts and clarity. Codex when the Claude side is Opus 5.5 |
 | Small bug fix with a known reproduction, narrow files and a concrete acceptance check | Either; prefer the model with the relevant context, with the other reviewing |
-| Implement fixed copy and facts in an existing page template | Either with working browser tools; the other reviews desktop/mobile output and source fidelity |
+| Implement fixed copy and facts in an existing page template | Either with working browser tools; the other reviews desktop/mobile output and source fidelity, including exact measurement labels and the hero with any review sidebar open |
 | Part is investigation, audit, review, or cleanup that changes nothing on its own (read-only; its fix is a separate part) | Codex |
 | Part is diagnosing a bug Claude already tried to fix by reading the code | Codex, xhigh (the fix is a separate part; Claude lands it) |
 | Other implementation that ships to users, edits existing UI, or must preserve current behaviour, outside the specific rows above | Claude, historical fallback |
@@ -57,7 +57,7 @@ Session constraints: anything the user said this session that narrows the above.
 | Other copy or content the user will publish, outside the explanatory-editing row above | Claude drafts, Codex critiques; historical preference, subject to explicit user choices |
 | Still tied | The user, framed as one question with the two options |
 
-Rows are checked top to bottom; the first match wins. The four specific rows are provisional, based on one case each; they do not validate the remaining assignments. Editorial readiness and permission to publish are separate.
+Rows are checked top to bottom; the first match wins. The four specific rows are provisional, based on one task each, run once or twice per model; they do not validate the remaining assignments. Editorial readiness and permission to publish are separate.
 
 ## Re-assignment triggers
 

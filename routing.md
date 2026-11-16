@@ -4,7 +4,7 @@ Original sources (Theo, t3.gg; one heavy user's TypeScript/web experience plus h
 - 2026-09-11: "Fable Vs Astra Debate Is Over" → `docs/source-notes.md`
 - 2026-09-29: "OpenAI fights back" (GPT-6.1 Sol vs Opus 5.5) → `docs/source-notes-2026-09-29-gpt61-sol.md`
 
-Where the two historical sources disagree, the newer row wins and the Caveat says what changed. The [2026-11-01 real-work notes](docs/real-work-notes-2026-11-01.md) add four narrow, provisional assignments based on one case each. Apply those specific rows before broader historical fallbacks. Explicit user preferences take precedence. Untested assignments below are unchanged and were not validated by these comparisons.
+Where the two historical sources disagree, the newer row wins and the Caveat says what changed. The [2026-11-01 real-work notes](docs/real-work-notes-2026-11-01.md) add four narrow, provisional assignments, and the [2026-11-16 re-run on Fable 5.2](docs/real-work-notes-2026-11-16.md) updates them. Each rests on one task, run once or twice per model. Apply those specific rows before broader historical fallbacks. Explicit user preferences take precedence. Untested assignments below are unchanged and were not validated by these comparisons.
 
 The [broader baseline](docs/model-assessments-2026-11-01.md) records other practitioners' actual assessments, published benchmark results, and conflicting evidence. Apply the [provisional evidence framework](docs/evidence-framework.md) to future revisions. A newer opinion does not automatically beat a better-matched comparison. The expanded baseline does not change any LEAD below or turn an untested preference into a validated result.
 
@@ -12,8 +12,8 @@ The [broader baseline](docs/model-assessments-2026-11-01.md) records other pract
 
 | Side | Default | Use instead when |
 |---|---|---|
-| Claude Code | Opus 5.5 | Fable 5.1 is an alternative; neither video compares it with Opus 5.5 |
-| Codex | GPT-6.1 Sol | Astra where a row below names it (swarms, fleet/infra judgment, top-end 3D, the hardest computer-use runs). Those carve-outs are this skill's reading of the 9/11 and 9/29 evidence; Theo himself says he is "entirely done using Astra" |
+| Claude Code | Fable 5.2 | Opus 5.5 where cost or quota matters. 2026-11-16: on the two blind-read tasks, both readers ranked Fable 5.2's output above Opus 5.5's. Rows that cite Theo's videos were observed on Opus 5.5 or Fable 5.1 and have not been re-run on Fable 5.2 |
+| Codex | GPT-6.1 Sol | Astra where a row below names it (swarms, fleet/infra judgment, top-end 3D, the hardest computer-use runs). Those carve-outs are this skill's reading of the 9/11 and 9/29 evidence; Theo himself says he is "entirely done using Astra". GPT-6.1 Terra is untested here |
 
 A model named in a row's LEAD cell overrides this table.
 
@@ -21,14 +21,14 @@ Sonnet 5.5: 6.1 Sol replaced it for Theo on review, investigation, and cheap sco
 
 ## The split
 
-Choose by the actual task. The real-work cases provisionally favor Codex for SEO evidence interpretation and explanatory editing; either model can handle a bounded code fix or fixed-copy template implementation with independent review. Client-facing output is not an automatic reason to assign Claude. Keep the broader historical assignments for work outside those cases.
+Choose by the actual task. The real-work cases provisionally favor Codex for SEO evidence interpretation. Explanatory editing goes to Codex or to Claude on Fable 5.2, and to Codex when the Claude side is Opus 5.5. Either model can handle a bounded code fix or fixed-copy template implementation with independent review. Client-facing output is not an automatic reason to assign Claude. Keep the broader historical assignments for work outside those cases.
 
 | Part of the job | LEAD | Second does | Caveat |
 |---|---|---|---|
-| Interpret SEO analytics and prepare a diagnostic report from supplied data | Codex | Claude checks arithmetic, source coverage and whether claims exceed the evidence | Provisional, 2026-11-01: both calculated correctly; Codex avoided unsupported causal claims. One case; research collection was not tested |
-| Repair explanatory prose against supplied sources: define terms, remove repetition, preserve facts and apply feedback | Codex | Claude checks source fidelity and reader clarity | Provisional, 2026-11-01: Codex repaired the repeated explanations; Claude retained them after the scheduled correction. One case, not a general writing winner |
-| Small bug fix with a known reproduction, narrow files and a concrete acceptance check | Either; prefer the model with the relevant context | Review the patch and verify the reproduction plus affected behavior | Provisional, 2026-11-01: both passed the same independent checks; Claude was faster in this case. Does not cover unknown root causes, large features or long builds |
-| Implement fixed copy and facts in an existing page template | Either, with working browser tools | Inspect desktop/mobile output, interactions, qualifiers and exact measurement labels | Provisional, 2026-11-01: both preserved the design and copy; both needed the same source-label repair. No winner; broader design preference remains historical |
+| Interpret SEO analytics and prepare a diagnostic report from supplied data | Codex | Claude checks arithmetic, source coverage and whether claims exceed the evidence | Provisional. Both models got the main figures right on 2026-11-01 and 2026-11-16. Two blind readers passed both Sol reports; Opus 5.5 and Fable 5.2 each needed repair for claims beyond the evidence, Fable 5.2 for fewer. One task; research collection was not tested |
+| Repair explanatory prose against supplied sources: define terms, remove repetition, preserve facts and apply feedback | Codex, or Claude on Fable 5.2 | The other checks source fidelity and reader clarity | Provisional. Sol's edits read as ready in both runs. Opus 5.5 kept the repeated explanations after the scheduled correction (2026-11-01). Fable 5.2 removed them (2026-11-16); two blind readers split on its article, first of four versus repair needed for one omitted source fact. Codex leads when the Claude side is Opus 5.5. One task, not a general writing winner |
+| Small bug fix with a known reproduction, narrow files and a concrete acceptance check | Either; prefer the model with the relevant context | Review the patch and verify the reproduction plus affected behavior | Provisional. 2026-11-01: both passed the same independent checks. 2026-11-16: Fable 5.2 and Sol made the same three-line repair and passed eight independent checks. Claude was faster the first time, Codex the second. Does not cover unknown root causes, large features or long builds |
+| Implement fixed copy and facts in an existing page template | Either, with working browser tools | Inspect desktop/mobile output, interactions, qualifiers, exact measurement labels, and the hero with any review sidebar open | Provisional. 2026-11-01: both preserved the design and copy; both needed the same source-label repair. 2026-11-16: Sol kept the exact labels; Fable 5.2 repeated the generic label, and its hero image covered part of the headline with the review sidebar open. No consistent winner across runs; broader design preference remains historical |
 | Land mergeable code: bug fixes, feature adds, perf fixes | Claude | Codex adversarial review | 9/29: Theo still won't land 6.1 Sol's code; "harder to justify merging" than Opus's |
 | Deep review / audit of a diff, PR, or subsystem | Codex (6.1 Sol) | Claude applies the fixes | 9/29: found 2 regressions Fable and Opus missed on a real PR; matched Astra on audits at half the cost. Cheap enough to run every round, not just milestones |
 | Investigate before implementing: root cause, "what must change and why", triage | Codex (6.1 Sol), read-only | Claude implements | 9/29: Theo's planned setup is Opus calling 6.1 Sol for exactly this |
