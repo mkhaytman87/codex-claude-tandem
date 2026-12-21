@@ -1,14 +1,14 @@
 # codex-claude-tandem
 
-A skill for running **Codex** (GPT-6.1 Sol / GPT-6 Astra) and **Claude Code** (Fable 5.2 / Opus 5.5) on the same job, with one model leading each part by fit rather than by which harness you happened to open.
+Run **Codex**, **Claude Code** and **Gemini 4 Neon** on the same job. Give each part one lead and a reviewer when available. Neon can lead a bounded fix, a source-based revision, a fixed-copy template change or a separate verification. Otherwise it independently checks a consequential claim or failure case.
 
-**The rule:** choose by the task. Four real-work comparisons, re-run on Fable 5.2, provisionally favor Codex for SEO analysis. Explanatory editing goes to Codex or to Claude on Fable 5.2. Either model can handle a small fix with a known reproduction or put fixed copy into an existing page template, with independent review. Client-facing work does not automatically go to Claude. The other assignments remain historical preferences, not conclusions from these tests.
+The [December 21 comparison](docs/real-work-notes-2026-12-21.md) covers all three models on four assignments. Sol was the only model both readers passed for search analysis. All passed the code repair and revised article. Every page needed a measurement-label fix. Neon was the only one to keep a dialog close button usable with the review sidebar open.
 
 The full split is in [routing.md](routing.md). [My notes on the changes](docs/real-work-notes-2026-11-01.md) cover the results and limits, and [my November 16 re-run on Fable 5.2](docs/real-work-notes-2026-11-16.md) updates them.
 
 The [broader baseline](docs/model-assessments-2026-11-01.md) adds actual assessments from five other practitioners and published benchmark findings. The [evidence framework](docs/evidence-framework.md) proposes 50% our work, 35% matched benchmarks and 15% documented practitioner observations; those weights are provisional, and no combined score has been calculated. The original evidence is in [the September 11 notes](docs/source-notes.md) and [the September 29 notes](docs/source-notes-2026-09-29-gpt61-sol.md).
 
-**How it works:** whichever model starts writes the split to a `TANDEM.md` at the project root (parts, one packet per part, swap log), hands off the parts it doesn't lead with a fixed prompt that lets the other model AGREE or CONTEST before acting, and swaps leads only on named triggers (Codex loops 3x, Claude's fix doesn't hold, a lead drops UI it was told to keep).
+**How it works** — The starting session records the split, packets and lead changes in `TANDEM.md`. Participants can agree or contest their assignments. The coordinator checks returned evidence and records gaps. Use the [fallback matrix](routing.md#availability-and-fallback) when one or more models cannot participate. Any required review stays pending until completed.
 
 ## Install
 
@@ -20,7 +20,9 @@ ln -s ../../.agents/skills/codex-claude-tandem ~/.claude/skills/codex-claude-tan
 ln -s ../../.agents/skills/codex-claude-tandem ~/.codex/skills/codex-claude-tandem
 ```
 
-Then say "tandem" at the start of a job in either harness.
+Say “tandem” in Codex or Claude Code. For Neon, use a signed-in Antigravity CLI (`agy models`) or the Antigravity provider in T3. See [Neon handoff](routing.md#neon-handoff) for model selection and input isolation. Existing two-model packets still work.
+
+For example, “Tandem, fix this totals bug and have Neon independently check the rounding cases.”
 
 ## Testing
 

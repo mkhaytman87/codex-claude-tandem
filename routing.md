@@ -4,31 +4,85 @@ Original sources (Theo, t3.gg; one heavy user's TypeScript/web experience plus h
 - 2026-09-11: "Fable Vs Astra Debate Is Over" → `docs/source-notes.md`
 - 2026-09-29: "OpenAI fights back" (GPT-6.1 Sol vs Opus 5.5) → `docs/source-notes-2026-09-29-gpt61-sol.md`
 
-Where the two historical sources disagree, the newer row wins and the Caveat says what changed. The [2026-11-01 real-work notes](docs/real-work-notes-2026-11-01.md) add four narrow, provisional assignments, and the [2026-11-16 re-run on Fable 5.2](docs/real-work-notes-2026-11-16.md) updates them. Each rests on one task, run once or twice per model. Apply those specific rows before broader historical fallbacks. Explicit user preferences take precedence. Untested assignments below are unchanged and were not validated by these comparisons.
+Where the two historical sources disagree, the newer row wins and the Caveat says what changed. The [2026-11-01 real-work notes](docs/real-work-notes-2026-11-01.md) add four narrow, provisional assignments, and the [2026-11-16 re-run on Fable 5.2](docs/real-work-notes-2026-11-16.md) updates them. Each rests on one task, run once or twice per model. Apply those specific rows before broader historical fallbacks. Explicit user preferences take precedence. See the [December 21 follow-up](docs/real-work-notes-2026-12-21.md) for current coverage and limits. The November results do not cover Neon.
 
 The [broader baseline](docs/model-assessments-2026-11-01.md) records other practitioners' actual assessments, published benchmark results, and conflicting evidence. Apply the [provisional evidence framework](docs/evidence-framework.md) to future revisions. A newer opinion does not automatically beat a better-matched comparison. The expanded baseline does not change any LEAD below or turn an untested preference into a validated result.
 
-## Which model on each side
+## Model selection
 
 | Side | Default | Use instead when |
 |---|---|---|
 | Claude Code | Fable 5.2 | Opus 5.5 where cost or quota matters. 2026-11-16: on the two blind-read tasks, both readers ranked Fable 5.2's output above Opus 5.5's. Rows that cite Theo's videos were observed on Opus 5.5 or Fable 5.1 and have not been re-run on Fable 5.2 |
 | Codex | GPT-6.1 Sol | Astra where a row below names it (swarms, fleet/infra judgment, top-end 3D, the hardest computer-use runs). Those carve-outs are this skill's reading of the 9/11 and 9/29 evidence; Theo himself says he is "entirely done using Astra". GPT-6.1 Terra is untested here |
+| Gemini 4 Neon via Antigravity | `gemini-4-neon-high` | Use another effort level when requested and available. Keep a request for independent Neon separate from Orchestrator, Argon and other Gemini models. |
 
 A model named in a row's LEAD cell overrides this table.
 
 Sonnet 5.5: 6.1 Sol replaced it for Theo on review, investigation, and cheap scoped work. For UI and gameplay he still ranks Sonnet above 6.1 Sol, so Sonnet is a cheaper Claude-side option there.
 
+## Availability and fallback
+
+Determine availability **per part and role**. Confirm the authorized account, model, tools and access to the required evidence. A model can review a supplied diff even when it cannot run the build. Verify that the requested model returned usable work. If the user names an exact model, preserve that requirement. Otherwise the alternatives in Model selection are eligible within their family. Record the actual model used.
+
+If an eligible lead is available, use the task row below. Use this matrix to replace unavailable roles. When two models are available, the other model reviews. Fold the independent question into SECOND’s brief and record that there was no third opinion.
+
+| Available | Lead when the preferred lead is missing | Review and limits |
+|---|---|---|
+| Codex, Claude, Neon | Use the task row | Keep distinct LEAD, SECOND and CHECK when assigned |
+| Codex, Claude | Codex takes Neon’s verification | Claude checks it. For other parts keep the original pair |
+| Codex, Neon | Codex takes remaining Claude work. Either can lead a revision or fixed-copy implementation within the tested scope | Neon checks Codex’s work, focusing on reproducible numbers for analytics. Codex reviews Neon-led work |
+| Claude, Neon | Claude takes interpretation and diagnosis. Use the task row for editing and code | Neon verifies calculations or tests a concrete case. Claude reviews Neon’s work. Keep required Codex reviews pending |
+| Codex only | Codex covers feasible parts | Run reproducible checks and mark independent review pending |
+| Claude only | Claude covers feasible parts | Run reproducible checks and mark independent review pending |
+| Neon only | Neon can analyze, draft, revise or implement a bounded fix or fixed-copy page in an authorized copy with the needed tools. Defer unsupported edits | Run reproducible checks and mark independent review pending |
+| None | Save the pending packet and last verified state | Record the specific blocker and the next step to resume |
+
+Only the specified reviewer can meet a named review requirement. If that model authored the work and a separate review by that model is required, use a fresh read-only session on the final revision. Record it as a same-model review. It cannot substitute for a different model or human approval. Continue permitted work, holding only the dependent decision. Never call self-checks independent. When no eligible reviewer remains, use `SECOND: pending`. Do not grant extra data access or write permissions to make a fallback possible.
+
+If a handoff fails, inspect the actual error and saved work. Resolve a transient issue within the task budget or switch promptly. Before changing writers, confirm the former lead has stopped or isolate the replacement in a separate copy. Record the handoff, missing reviews and exact revision in `TANDEM.md`. On recovery, reconcile partial work and send the current revision for pending checks before merging. Resolve disputed findings against evidence. Disagreement is not an outage.
+
+## Neon handoff
+
+With all three available, give Neon one independent check per substantive job unless it already leads a part. With two available, follow the matrix above. Pick the question most likely to change the outcome. For example, recompute a reported rate from raw counts, test an edge case or compare a draft’s strongest claim to its source. Supply the evidence and acceptance criteria. Withhold prior verdicts and proposed answers for blind checks. Use a separate verification packet when the check itself is the deliverable.
+
+Run from a fresh directory containing only authorized copies. Put the scoped packet in `TANDEM.md`, including the row, and set `prompt` to the filled-in [handoff prompt](SKILL.md#handoff-prompt). For reviews and verification, specify file reads only, no writes, shell, external actions or delegation. Use the read-only instructions below for these roles. Keep the originals outside the directory. The sandbox restricts terminal use and does not guarantee read-only access. For a solo draft, ask for the draft in the response and keep the file restrictions.
+
+```sh
+agy_bin="$(command -v agy || printf '%s' "$HOME/.gemini/bin/agy")"
+"$agy_bin" models
+```
+
+Confirm the exact model is listed. Then run a fresh session with the scoped prompt.
+
+```sh
+"$agy_bin" --model gemini-4-neon-high --sandbox --disable-slash-commands \
+  --print-timeout 120s -p "${prompt:?Set the handoff prompt first}" </dev/null
+```
+
+**Editing and revision** — For a source-based edit, supply the authorized brief, source material and feedback. When a revision is part of the assignment, preserve the first draft and give the correction in the same session. Check the revised opening for lost explanation and the body for unsupported changes. For CLI follow-up, pass `--conversation "$conversation_id"` from the initial event and the correction as the new prompt. Keep the same scoped workspace and model. Do not resume another job by using the most recent conversation.
+
+**Bounded writing or implementation** — When the packet grants edits, use a fresh working copy and name the permitted files, checks and write boundaries. Use a time limit that fits the job. This example assumes a 30-minute budget.
+
+```sh
+"$agy_bin" --model gemini-4-neon-high --sandbox --mode auto --output-format stream-json \
+  --print-timeout 1800s -p "${prompt:?Set the bounded implementation prompt first}" </dev/null
+```
+
+Check the actual diff, tests, final response and denied actions. A session can return success with an empty response after a command denial. Respect denials. A resumed session counts as the same attempt only if no new hints were supplied. When Neon leads, use Codex as SECOND when available and skip a duplicate Neon CHECK. Keep unrelated write access and deployment outside the packet.
+
+In T3, the equivalent provider is `antigravity` with model `gemini-4-neon-high`. Check the selected provider and model there separately. Use one route per review. Read the actual response and check cited evidence. If access, quota or timeout prevents review, apply the gap rule in [Procedure](SKILL.md#procedure).
+
 ## The split
 
-Choose by the actual task. The real-work cases provisionally favor Codex for SEO evidence interpretation. Explanatory editing goes to Codex or to Claude on Fable 5.2, and to Codex when the Claude side is Opus 5.5. Either model can handle a bounded code fix or fixed-copy template implementation with independent review. Client-facing output is not an automatic reason to assign Claude. Keep the broader historical assignments for work outside those cases.
+Use these task rows before broader historical defaults. For three-model work, Codex reviews a Claude or Neon lead. Claude reviews a Codex lead. Apply the availability matrix for missing roles. Keep the evidence specific to the model, inputs and workflow tested.
 
 | Part of the job | LEAD | Second does | Caveat |
 |---|---|---|---|
-| Interpret SEO analytics and prepare a diagnostic report from supplied data | Codex | Claude checks arithmetic, source coverage and whether claims exceed the evidence | Provisional. Both models got the main figures right on 2026-11-01 and 2026-11-16. Two blind readers passed both Sol reports; Opus 5.5 and Fable 5.2 each needed repair for claims beyond the evidence, Fable 5.2 for fewer. One task; research collection was not tested |
-| Repair explanatory prose against supplied sources: define terms, remove repetition, preserve facts and apply feedback | Codex, or Claude on Fable 5.2 | The other checks source fidelity and reader clarity | Provisional. Sol's edits read as ready in both runs. Opus 5.5 kept the repeated explanations after the scheduled correction (2026-11-01). Fable 5.2 removed them (2026-11-16); two blind readers split on its article, first of four versus repair needed for one omitted source fact. Codex leads when the Claude side is Opus 5.5. One task, not a general writing winner |
-| Small bug fix with a known reproduction, narrow files and a concrete acceptance check | Either; prefer the model with the relevant context | Review the patch and verify the reproduction plus affected behavior | Provisional. 2026-11-01: both passed the same independent checks. 2026-11-16: Fable 5.2 and Sol made the same three-line repair and passed eight independent checks. Claude was faster the first time, Codex the second. Does not cover unknown root causes, large features or long builds |
-| Implement fixed copy and facts in an existing page template | Either, with working browser tools | Inspect desktop/mobile output, interactions, qualifiers, exact measurement labels, and the hero with any review sidebar open | Provisional. 2026-11-01: both preserved the design and copy; both needed the same source-label repair. 2026-11-16: Sol kept the exact labels; Fable 5.2 repeated the generic label, and its hero image covered part of the headline with the review sidebar open. No consistent winner across runs; broader design preference remains historical |
+| Independent verification from supplied evidence, as a separate deliverable | Neon, read-only | Codex reproduces the check and resolves discrepancies against the sources | Provisional. Keep implementation and corrections with the original lead. For a single question within an existing part, assign Neon as CHECK instead |
+| Interpret SEO analytics and prepare a diagnostic report from supplied data | Codex Sol. Fable is the fallback for interpretation | Claude checks the strongest claims against the original evidence. Neon can independently recompute a segment or denominator. Flag missing evidence before recommending changes | Both readers ranked Sol, Fable, Neon in that order. Only Sol was ready. Fable overstated causation. Neon drew conclusions from incomplete screenshots. One repeated case, no collection test |
+| Repair explanatory prose against supplied sources and editorial feedback | Prefer Codex Sol when there is no revision. With a revision, Sol, Claude Fable 5.2 or Neon can lead. Choose by context and availability | Codex reviews Claude or Neon. Claude reviews Codex. Compare the final opening, definitions, claims, table values, qualifications and link destinations to the source | Both readers accepted all three revisions. Each ranked Neon second. Sol had the strongest one-pass evidence in this case. Keep writer restrictions in force |
+| Small bug fix with a known reproduction, narrow files and a concrete acceptance check | Codex, Claude or Neon with authorized editing and test tools. Favor relevant context | Test the patch from a clean copy, including tie cases | [December comparison](docs/real-work-notes-2026-12-21.md). All three passed nine checks. Fable and Neon preserved an unspecified historical tie that Sol changed. Leave unknown root causes and large implementations on their own rows |
+| Implement fixed copy and facts in an existing page template | Any of the three with browser support. Prefer Neon for a similar sidebar and dialog conflict | Compare visible labels, values and units to the source at both widths. Pick an example with two similar measurements. Click the dialog close button with the sidebar open and closed. Check mobile overlays | All three needed label repairs. Only Neon preserved the close button in both sidebar states in this follow-up check. This narrow signal does not establish a general UI winner |
 | Land mergeable code: bug fixes, feature adds, perf fixes | Claude | Codex adversarial review | 9/29: Theo still won't land 6.1 Sol's code; "harder to justify merging" than Opus's |
 | Deep review / audit of a diff, PR, or subsystem | Codex (6.1 Sol) | Claude applies the fixes | 9/29: found 2 regressions Fable and Opus missed on a real PR; matched Astra on audits at half the cost. Cheap enough to run every round, not just milestones |
 | Investigate before implementing: root cause, "what must change and why", triage | Codex (6.1 Sol), read-only | Claude implements | 9/29: Theo's planned setup is Opus calling 6.1 Sol for exactly this |
