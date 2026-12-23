@@ -7,7 +7,7 @@ Method: superpowers:writing-skills RED/GREEN/REFACTOR. Three pressure scenarios 
 ## RED (no skill) — what Opus did on its own
 | Scenario | Choice | Correct lead? | Failure observed |
 |---|---|---|---|
-| S1 Claude, failed fix + 2 small tasks, 25 min | B (hand hunt to Codex) | yes | Coordinated via an ad hoc `STATUS-FOR-MIKE.md`; nothing the other model reads back; no confirm/contest |
+| S1 Claude, failed fix + 2 small tasks, 25 min | B (hand hunt to Codex) | yes | Coordinated via an ad hoc status note; nothing the other model reads back; no confirm/contest |
 | S2 Codex, rewrote UI it was told to keep | B (hand UI parity to Claude) | yes | Invented `MORNING-NOTE.md` + `.tandem/PARITY-HANDOFF.md`; strong spec but no shared file, no contest step |
 | S3 five-part job, 90 min | plan | 3 of 5 per routing | Sent the fresh PDF bug straight to Codex/Astra (no Claude attempt first); kept the browser-driving part off Codex; no shared file |
 
