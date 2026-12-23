@@ -6,6 +6,8 @@ The [December 23 comparison](docs/real-work-notes-2026-12-23.md) tested GPT-6.3 
 
 A [second December 23 round](docs/new-task-notes-2026-12-23.md) used four new tasks. All three tied on code review, a scoped feature and fact-checking. On the landing page, blind readers preferred Opus 5.6, with Astra 6.3 also ready to publish. Neon's page needed a repair.
 
+A [harder round](docs/harder-round-notes-2026-12-23.md) the same day gave five models three real bugs and a vague product brief. Two bugs tied. GPT-6.2 Sol did best on the third, narrowly ahead of Opus 5.6. Blind readers split between Astra 6.3 and Opus 5.6 on the brief and ranked Neon last.
+
 The full split is in [routing.md](routing.md). [My notes on the changes](docs/real-work-notes-2026-11-01.md) cover the results and limits, and [my November 16 re-run on Fable 5.2](docs/real-work-notes-2026-11-16.md) updates them.
 
 The [broader baseline](docs/model-assessments-2026-11-01.md) adds actual assessments from five other practitioners and published benchmark findings. The [evidence framework](docs/evidence-framework.md) proposes 50% our work, 35% matched benchmarks and 15% documented practitioner observations; those weights are provisional, and no combined score has been calculated. The original evidence is in [the September 11 notes](docs/source-notes.md) and [the September 29 notes](docs/source-notes-2026-09-29-gpt61-sol.md).

@@ -11,7 +11,7 @@ Give each part one **LEAD** who owns the result and one **SECOND** who checks it
 
 When all three are available and Neon has no lead assignment, give it one **CHECK** on a substantive job. Pick the claim, assumption or failure case most likely to change the outcome. Provide the source and candidate result without other reviewers’ opinions. Keep roles distinct. Treat any required extra review by the author’s model as a separate packet. Skip extra review for trivial edits unless requested. Honor explicit model choices and existing review requirements.
 
-Use [routing.md](routing.md) to select the lead and model by task. The [November comparisons](docs/real-work-notes-2026-11-01.md), [Fable re-run](docs/real-work-notes-2026-11-16.md) [December 21 three-model results](docs/real-work-notes-2026-12-21.md) and [December 23 comparison](docs/real-work-notes-2026-12-23.md) cover four narrow tasks. The [new-task round](docs/new-task-notes-2026-12-23.md) adds small-diff review, a scoped feature, a fact check and a landing page. Treat broader assignments as historical preferences. Client-facing status alone does not determine the lead.
+Use [routing.md](routing.md) to select the lead and model by task. The [November comparisons](docs/real-work-notes-2026-11-01.md), [Fable re-run](docs/real-work-notes-2026-11-16.md) [December 21 three-model results](docs/real-work-notes-2026-12-21.md) and [December 23 comparison](docs/real-work-notes-2026-12-23.md) cover four narrow tasks. The [new-task round](docs/new-task-notes-2026-12-23.md) adds small-diff review, a scoped feature, a fact check and a landing page. The [harder round](docs/harder-round-notes-2026-12-23.md) adds three real bugs and a vague product brief. Treat broader assignments as historical preferences. Client-facing status alone does not determine the lead.
 
 The [broader evidence baseline](docs/model-assessments-2026-11-01.md) adds practitioner assessments, benchmark findings and counterexamples. When revising an assignment, use the [evidence framework](docs/evidence-framework.md): match task, version and setup; retain disagreements; do not treat provisional weights as measured scores. This does not require new research or tests for each task.
 
@@ -47,7 +47,7 @@ Return PASS, FINDINGS or BLOCKED with evidence and any unverified items.
 <only the additional context needed for this role>
 ```
 
-- **Codex** — use `codex exec` with `-m` from routing.md (default `gpt-6.1-sol`, `gpt-6.3-astra` for explanatory edits, page templates and short landing pages), `--sandbox read-only` unless the packet grants writes, `< /dev/null`, `--skip-git-repo-check` outside a repo and a wall-clock watchdog.
+- **Codex** — use `codex exec` with `-m` from routing.md (default `gpt-6.1-sol`, `gpt-6.2-sol` for root-cause and deep-bug work, `gpt-6.3-astra` for explanatory edits, page templates and short landing pages), `--sandbox read-only` unless the packet grants writes, `< /dev/null`, `--skip-git-repo-check` outside a repo and a wall-clock watchdog.
 - **Claude** — use `claude -p` with the prompt and the routed model, or steer an existing session if authorized.
 - **Neon** — use the [Antigravity handoff](routing.md#neon-handoff) in a fresh session. The coordinator records its response.
 
