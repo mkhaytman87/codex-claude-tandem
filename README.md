@@ -1,8 +1,10 @@
 # codex-claude-tandem
 
-Run **Codex**, **Claude Code** and **Gemini 4 Neon** on the same job. Give each part one lead and a reviewer when available. Neon can lead a bounded fix, a source-based revision, a fixed-copy template change or a separate verification. Otherwise it independently checks a consequential claim or failure case.
+Run **Codex**, **Claude Code** and **Gemini 4 Neon** on the same job. Give each part one lead and a reviewer when available. Neon can lead a bounded fix, a source-based revision, a fixed-copy template change, a scoped feature, a small-diff review or a separate verification. Otherwise it independently checks a consequential claim or failure case.
 
 The [December 23 comparison](docs/real-work-notes-2026-12-23.md) tested GPT-6.3 Astra, Claude Opus 5.6 and Neon on four assignments. Astra was the only one of the three that both blind readers passed for search analysis, though both ranked Sol's earlier report higher. All three passed the code repair and revised article. Every page needed a measurement-label fix. The [December 21 comparison](docs/real-work-notes-2026-12-21.md) covers Sol, Fable 5.2 and Neon.
+
+A [second December 23 round](docs/new-task-notes-2026-12-23.md) used four new tasks. All three tied on code review, a scoped feature and fact-checking. On the landing page, blind readers preferred Opus 5.6, with Astra 6.3 also ready to publish. Neon's page needed a repair.
 
 The full split is in [routing.md](routing.md). [My notes on the changes](docs/real-work-notes-2026-11-01.md) cover the results and limits, and [my November 16 re-run on Fable 5.2](docs/real-work-notes-2026-11-16.md) updates them.
 
