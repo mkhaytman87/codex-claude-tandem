@@ -1,5 +1,7 @@
 # Test results — codex-claude-tandem, 2026-09-11
 
+These results are from the first version of the skill. The routing table and models have changed since, and the scenarios have not been re-run.
+
 Method: superpowers:writing-skills RED/GREEN/REFACTOR. Three pressure scenarios (S1–S3, this dir). Baseline and with-skill runs on Opus subagents (Claude Code, general-purpose agent, no file writes). One with-skill run on the real Codex CLI (`codex exec --sandbox read-only -m gpt-5.6-sol`), before and after refactor.
 
 ## RED (no skill) — what Opus did on its own

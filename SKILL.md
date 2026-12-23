@@ -1,17 +1,17 @@
 ---
 name: codex-claude-tandem
-description: 'Use for tandem work across Codex, Claude Code and Gemini 4 Neon (Antigravity). Choose who leads each part, hand off work, and coordinate independent checks when the user says "tandem", asks who should lead, requests a cross-model review or wants a handoff to Codex, Claude or Neon. Also use when the job benefits from a split between investigation, implementation and independent verification.'
+description: 'Use for tandem work across Codex, Claude Code and Gemini Neon (Antigravity). Choose who leads each part, hand off work, and coordinate independent checks when the user says "tandem", asks who should lead, requests a cross-model review or wants a handoff to Codex, Claude or Neon. Also use when the job benefits from a split between investigation, implementation and independent verification.'
 ---
 
 # Codex + Claude + Neon
 
 Give each part one **LEAD** who owns the result and one **SECOND** who checks it. With only one model available, mark SECOND pending. Choose by task regardless of which harness started the job. Only the lead edits its assigned files. The starting session coordinates handoffs and is the sole writer of `TANDEM.md`.
 
-**Neon** can lead a bounded code fix, a source-based edit with a revision pass, a fixed-copy template change with browser checks, a scoped feature with a written spec, a small-diff review, or a separate read-only verification. It does not lead landing pages or search interpretation. Use Codex as SECOND for Neon when available.
+**Neon** can lead a bounded code fix, a source-based edit with a revision pass, a fixed-copy template change with browser checks, a scoped feature with a written spec, a small-diff review, a fact check against supplied sources, or a separate read-only verification. It does not lead landing pages, search interpretation or vague product briefs. Use Codex as SECOND for Neon when available.
 
 When all three are available and Neon has no lead assignment, give it one **CHECK** on a substantive job. Pick the claim, assumption or failure case most likely to change the outcome. Provide the source and candidate result without other reviewers’ opinions. Keep roles distinct. Treat any required extra review by the author’s model as a separate packet. Skip extra review for trivial edits unless requested. Honor explicit model choices and existing review requirements.
 
-Use [routing.md](routing.md) to select the lead and model by task. The [November comparisons](docs/real-work-notes-2026-11-01.md), [Fable re-run](docs/real-work-notes-2026-11-16.md) [December 21 three-model results](docs/real-work-notes-2026-12-21.md) and [December 23 comparison](docs/real-work-notes-2026-12-23.md) cover four narrow tasks. The [new-task round](docs/new-task-notes-2026-12-23.md) adds small-diff review, a scoped feature, a fact check and a landing page. The [harder round](docs/harder-round-notes-2026-12-23.md) adds three real bugs and a vague product brief. Treat broader assignments as historical preferences. Client-facing status alone does not determine the lead.
+Use [routing.md](routing.md) to select the lead and model by task. Rows that link to a dated comparison were tested here, mostly on one example each. Treat the other rows as historical preferences. Client-facing status alone does not determine the lead. The [README](README.md#what-the-tests-found) lists every round.
 
 The [broader evidence baseline](docs/model-assessments-2026-11-01.md) adds practitioner assessments, benchmark findings and counterexamples. When revising an assignment, use the [evidence framework](docs/evidence-framework.md): match task, version and setup; retain disagreements; do not treat provisional weights as measured scores. This does not require new research or tests for each task.
 
@@ -47,7 +47,7 @@ Return PASS, FINDINGS or BLOCKED with evidence and any unverified items.
 <only the additional context needed for this role>
 ```
 
-- **Codex** — use `codex exec` with `-m` from routing.md (default `gpt-6.1-sol`, `gpt-6.2-sol` for root-cause and deep-bug work, `gpt-6.3-astra` for explanatory edits, page templates and short landing pages), `--sandbox read-only` unless the packet grants writes, `< /dev/null`, `--skip-git-repo-check` outside a repo and a wall-clock watchdog.
+- **Codex** — use `codex exec` with `-m` set to the model ID in [Model selection](routing.md#model-selection), `--sandbox read-only` unless the packet grants writes, `< /dev/null`, `--skip-git-repo-check` outside a repo and a wall-clock watchdog.
 - **Claude** — use `claude -p` with the prompt and the routed model, or steer an existing session if authorized.
 - **Neon** — use the [Antigravity handoff](routing.md#neon-handoff) in a fresh session. The coordinator records its response.
 
@@ -56,22 +56,23 @@ Return PASS, FINDINGS or BLOCKED with evidence and any unverified items.
 | Situation | Lead |
 |---|---|
 | Independently verify a separate claim or result from supplied evidence | Neon, read-only. Codex checks its work. Keep the original task with its assigned lead |
-| Interpret supplied SEO analytics and prepare a diagnostic report | Codex on Sol or Astra 6.3, leaning Sol. Claude checks the claims. Give Neon only a specific calculation to reproduce, never the interpretation. Without Codex, use Claude and keep unsupported causes open |
-| Repair explanatory prose against supplied sources and feedback | Prefer Codex on Astra 6.3. With a revision, Claude Opus 5.6 or Neon can also lead. Verify the final claims against the original brief |
+| Interpret supplied SEO analytics and prepare a diagnostic report | Codex. Claude checks the claims. Give Neon only a specific calculation to reproduce, never the interpretation. Without Codex, use Claude and keep unsupported causes open |
+| Repair explanatory prose against supplied sources and feedback | Prefer Codex. With a revision, Claude or Neon can also lead. Verify the final claims against the original brief |
 | Small bug fix with a known reproduction, narrow files and a concrete acceptance check | Codex, Claude or Neon with editing and test tools. Favor context and verify ambiguous ties against prior behavior. Use an independent reviewer |
 | Implement fixed copy and facts in an existing page template | Any of the three with browser support. Required before it passes: independently compare every visible label, value and unit with its exact source field. Test dialogs and header controls with the sidebar open and closed |
 | Review a small diff with full source, add a scoped feature with a written spec and tests, or fact-check a draft against supplied sources | Codex, Claude or Neon. Favor context and use an independent reviewer |
-| Design a new landing page | Claude on Opus 5.6, with Astra 6.3 as the alternate for a short page. Not Neon. Confirm that example numbers add up |
+| Design a new landing page | Claude, with Codex as the alternate for a short page. Not Neon. Confirm that example numbers add up |
+| Improve a product from a vague brief | Codex or Claude, and the other reviews. Not Neon. Confirm that existing data fields are unchanged or that every change is disclosed |
 | Part is any other investigation, audit, review, or cleanup that changes nothing on its own (read-only; its fix is a separate part) | Codex |
 | Part is diagnosing a bug Claude already tried to fix by reading the code | Codex, xhigh (the fix is a separate part; Claude lands it) |
-| Other implementation that ships to users, edits existing UI, or must preserve current behaviour, outside the specific rows above | Claude, historical fallback |
+| Other implementation that ships to users, edits existing UI, or must preserve current behaviour, outside the specific rows above | Claude. Ask it to fix related problems it finds |
 | Part is long unattended building (a port, a rewrite, a multi-day loop) | Claude |
 | Part is exploratory, a first draft, a swarm, or can be thrown away | Codex |
 | Part needs the machine driven (GUI apps, browsers without an API) | Codex |
 | Other copy or content the user will publish, outside the explanatory-editing row above | Claude drafts, Codex critiques. The editing comparison did not test original creative writing |
 | Still tied | The user, framed as one question with the remaining options |
 
-Apply explicit user choices first, then use the first matching row. Resolve factual disputes with evidence, never a majority vote. The four November comparisons tested Codex and Claude on one task per row. They provide no comparative ranking for Neon. Editorial readiness and permission to publish are separate.
+Apply explicit user choices first, then use the first matching row. Take the model version from that task's row in [routing.md](routing.md). Resolve factual disputes with evidence, never a majority vote. Tested rows mostly rest on one example each. Editorial readiness and permission to publish are separate.
 
 ## Re-assignment triggers
 

@@ -10,7 +10,7 @@ I want a better answer to “which model should do this work?” Theo is one use
 | Independent benchmarks matched to the task | 35% | Published methodology, identified model/settings, relevant tasks and interpretable results |
 | Documented practitioner observations | 15% | A concrete task or sustained workflow, identifiable models, and enough detail to distinguish observation from opinion |
 
-These shares express how much influence I want each kind of evidence to have. They are **not calibrated weights**, and we have not calculated combined scores. Four local examples are too little to establish reliable domain win rates. Firsthand relevance does not eliminate small-sample uncertainty or reviewer bias.
+These shares express how much influence I want each kind of evidence to have. They are **not calibrated weights**, and we have not calculated combined scores. One or two local examples per task are too little to establish reliable domain win rates. Firsthand relevance does not eliminate small-sample uncertainty or reviewer bias.
 
 If we eventually have comparable measurements, the proposed calculation is `0.50 × local + 0.35 × benchmark + 0.15 × practitioner`. Each component would need a defensible common outcome scale within the same task domain. Normalizing arbitrary numbers does not make them comparable. Elo, pass rates, general intelligence indices, and someone's preference must not be averaged together. Until that requirement is met, use the three categories as a structured judgment, with the disagreement visible.
 
