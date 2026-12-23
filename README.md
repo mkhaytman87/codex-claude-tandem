@@ -2,7 +2,7 @@
 
 Run **Codex**, **Claude Code** and **Gemini 4 Neon** on the same job. Give each part one lead and a reviewer when available. Neon can lead a bounded fix, a source-based revision, a fixed-copy template change or a separate verification. Otherwise it independently checks a consequential claim or failure case.
 
-The [December 21 comparison](docs/real-work-notes-2026-12-21.md) covers all three models on four assignments. Sol was the only model both readers passed for search analysis. All passed the code repair and revised article. Every page needed a measurement-label fix. Neon was the only one to keep a dialog close button usable with the review sidebar open.
+The [December 23 comparison](docs/real-work-notes-2026-12-23.md) tested GPT-6.3 Astra, Claude Opus 5.6 and Neon on four assignments. Astra was the only one of the three that both blind readers passed for search analysis, though both ranked Sol's earlier report higher. All three passed the code repair and revised article. Every page needed a measurement-label fix. The [December 21 comparison](docs/real-work-notes-2026-12-21.md) covers Sol, Fable 5.2 and Neon.
 
 The full split is in [routing.md](routing.md). [My notes on the changes](docs/real-work-notes-2026-11-01.md) cover the results and limits, and [my November 16 re-run on Fable 5.2](docs/real-work-notes-2026-11-16.md) updates them.
 
@@ -38,7 +38,7 @@ Baseline finding worth knowing: a frontier model already picks the right lead in
 
 - Most routing assignments still originate in Theo's September 2026 experience. The broader baseline now records other assessments and counterexamples; it does not validate or reverse those untested assignments. The four November exceptions are provisional local findings. The 9/29 video reversed the 9/11 "rewrites and ports go to Codex" row. Several "Astra" traits are Codex-harness traits. Overwrite rows when your own sessions contradict them, and note which session did.
 - Codex has been observed to stop applying a loaded skill on later turns. Re-invoke it on any turn where the lead might change.
-- Not yet tested: real Astra (Codex runs used Sol), multi-turn retention, a genuine two-model dispute through the tie-break table. The 2026-09-11 pressure tests ran against the v0.1 routing table and GPT-5.6 Sol; the 9/30 routing update has not been re-run through them.
+- Not yet tested: Astra in the pressure scenarios (those Codex runs used Sol), multi-turn retention, a genuine two-model dispute through the tie-break table. The 2026-09-11 pressure tests ran against the v0.1 routing table and GPT-5.6 Sol; the 9/30 routing update has not been re-run through them.
 
 ## License
 

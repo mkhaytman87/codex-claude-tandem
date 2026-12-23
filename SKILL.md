@@ -11,7 +11,7 @@ Give each part one **LEAD** who owns the result and one **SECOND** who checks it
 
 When all three are available and Neon has no lead assignment, give it one **CHECK** on a substantive job. Pick the claim, assumption or failure case most likely to change the outcome. Provide the source and candidate result without other reviewers’ opinions. Keep roles distinct. Treat any required extra review by the author’s model as a separate packet. Skip extra review for trivial edits unless requested. Honor explicit model choices and existing review requirements.
 
-Use [routing.md](routing.md) to select the lead and model by task. The [November comparisons](docs/real-work-notes-2026-11-01.md), [Fable re-run](docs/real-work-notes-2026-11-16.md) and [December three-model results](docs/real-work-notes-2026-12-21.md) cover four narrow tasks. Treat broader assignments as historical preferences. Client-facing status alone does not determine the lead.
+Use [routing.md](routing.md) to select the lead and model by task. The [November comparisons](docs/real-work-notes-2026-11-01.md), [Fable re-run](docs/real-work-notes-2026-11-16.md) [December 21 three-model results](docs/real-work-notes-2026-12-21.md) and [December 23 comparison](docs/real-work-notes-2026-12-23.md) cover four narrow tasks. Treat broader assignments as historical preferences. Client-facing status alone does not determine the lead.
 
 The [broader evidence baseline](docs/model-assessments-2026-11-01.md) adds practitioner assessments, benchmark findings and counterexamples. When revising an assignment, use the [evidence framework](docs/evidence-framework.md): match task, version and setup; retain disagreements; do not treat provisional weights as measured scores. This does not require new research or tests for each task.
 
@@ -47,7 +47,7 @@ Return PASS, FINDINGS or BLOCKED with evidence and any unverified items.
 <only the additional context needed for this role>
 ```
 
-- **Codex** — use `codex exec` with `-m` from routing.md (default `gpt-6.1-sol`), `--sandbox read-only` unless the packet grants writes, `< /dev/null`, `--skip-git-repo-check` outside a repo and a wall-clock watchdog.
+- **Codex** — use `codex exec` with `-m` from routing.md (default `gpt-6.1-sol`, `gpt-6.3-astra` for explanatory edits and page templates), `--sandbox read-only` unless the packet grants writes, `< /dev/null`, `--skip-git-repo-check` outside a repo and a wall-clock watchdog.
 - **Claude** — use `claude -p` with the prompt and the routed model, or steer an existing session if authorized.
 - **Neon** — use the [Antigravity handoff](routing.md#neon-handoff) in a fresh session. The coordinator records its response.
 
@@ -56,10 +56,10 @@ Return PASS, FINDINGS or BLOCKED with evidence and any unverified items.
 | Situation | Lead |
 |---|---|
 | Independently verify a separate claim or result from supplied evidence | Neon, read-only. Codex checks its work. Keep the original task with its assigned lead |
-| Interpret supplied SEO analytics and prepare a diagnostic report | Codex Sol. Claude checks the claims. Give Neon a specific calculation to reproduce. Without Codex, prefer Claude for interpretation and keep unsupported causes open |
-| Repair explanatory prose against supplied sources and feedback | Prefer Sol for one pass. With a revision, Sol, Fable 5.2 or Neon can lead. Verify the final claims against the original brief |
+| Interpret supplied SEO analytics and prepare a diagnostic report | Codex on Sol or Astra 6.3, leaning Sol. Claude checks the claims. Give Neon only a specific calculation to reproduce, never the interpretation. Without Codex, use Claude and keep unsupported causes open |
+| Repair explanatory prose against supplied sources and feedback | Prefer Codex on Astra 6.3. With a revision, Claude Opus 5.6 or Neon can also lead. Verify the final claims against the original brief |
 | Small bug fix with a known reproduction, narrow files and a concrete acceptance check | Codex, Claude or Neon with editing and test tools. Favor context and verify ambiguous ties against prior behavior. Use an independent reviewer |
-| Implement fixed copy and facts in an existing page template | Any of the three with browser support. Prefer Neon for a similar sidebar and dialog conflict. Independently compare visible labels, values and units with source fields and test dialogs with the sidebar open and closed |
+| Implement fixed copy and facts in an existing page template | Any of the three with browser support. Required before it passes: independently compare every visible label, value and unit with its exact source field. Test dialogs and header controls with the sidebar open and closed |
 | Part is investigation, audit, review, or cleanup that changes nothing on its own (read-only; its fix is a separate part) | Codex |
 | Part is diagnosing a bug Claude already tried to fix by reading the code | Codex, xhigh (the fix is a separate part; Claude lands it) |
 | Other implementation that ships to users, edits existing UI, or must preserve current behaviour, outside the specific rows above | Claude, historical fallback |
