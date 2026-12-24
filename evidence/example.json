@@ -1,0 +1,55 @@
+{
+  "example_only": true,
+  "question": "B",
+  "routing_row": "Land other mergeable code: bug fixes, feature adds, perf fixes",
+  "contributor": "sam",
+  "connection_to_model_company": "none",
+  "visibility": "private",
+  "task_id": "sam-invoice-webhook",
+  "task": "Fix duplicate invoices when a payment webhook arrives twice. About 120 changed lines in a TypeScript service.",
+  "task_source": "Next open bug on the list when the test was planned",
+  "task_author": "human",
+  "decides_what_is_right": "human, by reproducing each finding",
+  "already_public": "no",
+  "plan_url": "https://aibuildersguild.com/board/0/",
+  "plan_posted": "2027-01-04T18:00:00Z",
+  "first_run": "2027-01-04T19:10:00Z",
+  "ran_first": "Opus in Claude Code",
+  "held_equal": "Same draft, prompt and 30-minute limit. Each ran in its own tool, so this compares the full setups.",
+  "rule": "A real problem is one that has to be fixed before merging",
+  "draft_by": "claude-opus-5-6",
+  "first_review_by": "none",
+  "sides": [
+    {
+      "name": "Opus in Claude Code",
+      "model": "claude-opus-5-6",
+      "effort": "high",
+      "tool": "Claude Code 2.1.293",
+      "real_problems": 1,
+      "false_alarms": 0,
+      "why": "Found the missing test. Missed that two webhooks can arrive at once.",
+      "minutes": 9,
+      "cost": "unknown"
+    },
+    {
+      "name": "Sol in Codex CLI",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "tool": "Codex CLI 0.160",
+      "real_problems": 2,
+      "false_alarms": 1,
+      "why": "Found both. Also flagged a retry that was already handled.",
+      "minutes": 12,
+      "cost": "unknown"
+    }
+  ],
+  "other_runs": [],
+  "verdict": "Sol in Codex CLI",
+  "changes_from_plan": "none",
+  "what_others_can_check": "Pass rules and one redacted finding from each review. The code is private.",
+  "evidence_urls": [
+    "https://aibuildersguild.com/board/0/"
+  ],
+  "checked_by": "maintainer",
+  "tried_before": "no"
+}

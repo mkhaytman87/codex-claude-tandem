@@ -2,6 +2,8 @@
 
 I want a better answer to “which model should do this work?” Theo is one useful source, not the baseline by himself. I’m combining our own results, relevant published benchmarks, and practitioners who show what they actually tried. The [dated baseline](model-assessments-2026-11-01.md) records the findings and disagreements.
 
+Tests that other people send in have their own rules: [how community tests work](../evidence/METHOD.md). Those rules decide when their results change a row. The weights below don't apply to them.
+
 ## Provisional weights
 
 | Evidence | Proposed share | What qualifies |

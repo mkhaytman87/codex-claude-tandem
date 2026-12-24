@@ -1,0 +1,32 @@
+name: Paired test
+description: Post your plan before you run anything. Add the result as a comment.
+title: "Test: "
+labels: [paired test]
+body:
+  - type: markdown
+    attributes:
+      value: "Read [how to run one](https://github.com/mkhaytman87/codex-claude-tandem/blob/main/CONTRIBUTING.md) first. Leave out names, keys and client details. When you're done, copy the RESULT part of that page into a comment here."
+  - type: input
+    id: row
+    attributes: {label: Row in the routing table, description: "Copy the first cell of a row in routing.md, or write: Extra check by Neon."}
+    validations: {required: true}
+  - type: dropdown
+    id: question
+    attributes: {label: Question, options: ["Who should lead?", "Who reviews better?"]}
+    validations: {required: true}
+  - type: textarea
+    id: task
+    attributes: {label: The task, description: "What it is, where it came from, why you picked it, who wrote it, who decides what's right, whether the task or its answer is already public, and whether you've already tried either model on it."}
+    validations: {required: true}
+  - type: textarea
+    id: sides
+    attributes: {label: The two sides, description: "Model, effort, tool and version for each. What both sides get: files, prompt, tools and time limit. Whether they run together, or which goes first by coin flip."}
+    validations: {required: true}
+  - type: textarea
+    id: pass
+    attributes: {label: How you'll grade it, description: "Leading: your must-haves for a pass. Reviewing: who wrote the draft, and what counts as a real problem. For both: who judges."}
+    validations: {required: true}
+  - type: input
+    id: connection
+    attributes: {label: Any connection to a model company, placeholder: None}
+    validations: {required: true}

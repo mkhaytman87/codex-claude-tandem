@@ -1,0 +1,17 @@
+name: Field note
+description: Something you saw while using a split in real work.
+title: "Note: "
+labels: [field note]
+body:
+  - type: input
+    id: row
+    attributes: {label: Row in the routing table, description: "Or the kind of work, if no row fits."}
+    validations: {required: true}
+  - type: textarea
+    id: saw
+    attributes: {label: What happened, description: "Which models and tools, what they did, and what you can point to. Leave out names, keys and client details."}
+    validations: {required: true}
+  - type: input
+    id: connection
+    attributes: {label: Any connection to a model company, placeholder: None}
+    validations: {required: true}

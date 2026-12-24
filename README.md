@@ -26,6 +26,8 @@ Most of these rest on one example per task. Each round has its own notes:
 
 Rows I haven't tested still come from Theo's videos ([September 11](docs/source-notes.md), [September 29](docs/source-notes-2026-09-29-gpt61-sol.md)). The [November baseline](docs/model-assessments-2026-11-01.md) adds five other practitioners and published benchmarks. The [evidence framework](docs/evidence-framework.md) explains how I weigh them.
 
+**Think a row is wrong?** [Add your own test](CONTRIBUTING.md). It takes one real task and an evening, and private work counts. The [rules](evidence/METHOD.md) explain how results change the table. Join in on [the board](https://aibuildersguild.com/board/1/).
+
 **How it works** — The starting session records the split, packets and lead changes in `TANDEM.md`. Participants can agree or contest their assignments. The coordinator checks returned evidence and records gaps. Use the [fallback matrix](routing.md#availability-and-fallback) when one or more models cannot participate. Any required review stays pending until completed.
 
 ## Install

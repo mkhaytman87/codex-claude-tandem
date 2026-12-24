@@ -5,6 +5,8 @@ Rows come from two kinds of evidence:
 - **Local comparisons.** The Caveat links to the round. Newest first: [harder round](docs/harder-round-notes-2026-12-23.md), [new tasks](docs/new-task-notes-2026-12-23.md) and [repeat of the original four](docs/real-work-notes-2026-12-23.md) (all December 23), [December 21](docs/real-work-notes-2026-12-21.md), [November 16](docs/real-work-notes-2026-11-16.md), [November 1](docs/real-work-notes-2026-11-01.md). Most rest on one task and one attempt per model. Neon joined on December 21.
 - **Theo's videos** (t3.gg; one heavy user's TypeScript/web experience plus hobby 3D). Treat these as a prior. "9/11" means [September 11, 2026](docs/source-notes.md) and "9/29" means [September 29](docs/source-notes-2026-09-29-gpt61-sol.md). Where they disagree, the newer one wins and the Caveat says what changed.
 
+Other people can send in tests too. [The rules](evidence/METHOD.md) say how those results change a row. There are none yet.
+
 Explicit user preferences come first, then locally tested rows, then the rest.
 
 The [broader baseline](docs/model-assessments-2026-11-01.md) records other practitioners' actual assessments, published benchmark results, and conflicting evidence. Apply the [provisional evidence framework](docs/evidence-framework.md) to future revisions. A newer opinion does not automatically beat a better-matched comparison. The baseline does not set any LEAD below or turn an untested preference into a validated result.
